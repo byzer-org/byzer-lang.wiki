@@ -6,11 +6,11 @@
 | Property Name	 | Default  |Meaning |
 |:-----------|:------------|:------------|
 | streaming.name | (none) required | equal to spark.app.name | 
-| streaming.master | (none) required | equal spark.master | 
+| streaming.master | (none) required | equal to  spark.master | 
 | streaming.duration | 10 seconds| duration in spark streaming | 
-| streaming.rest |true/false,default is false | providing streaming rest api,so you can stop StreamingPro,add job eg.|
+| streaming.rest |true/false,default is false | enable rest api|
 | streaming.checkpoint | (none)| checkpoint path | 
-| streaming.kafka.offsetPath | (none)| where Kafka offset will be saved,or will be saved in memory  | 
+| streaming.kafka.offsetPath | (none)| where Kafka offset will be saved if not set, offset will be saved in memory  | 
 
 
 ## How to submit your StreamingPro Application
