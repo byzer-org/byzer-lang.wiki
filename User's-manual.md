@@ -10,7 +10,7 @@
 | streaming.duration | 10 seconds| duration in spark streaming | 
 | streaming.rest |true/false,default is false | enable rest api|
 | streaming.checkpoint | (none)| checkpoint path | 
-| streaming.kafka.offsetPath | (none)| where Kafka offset will be saved if not set, offset will be saved in memory  | 
+| streaming.kafka.offsetPath | (none)| where Kafka offset will be saved. if not set, offset will be saved in memory  | 
 
 
 ## How to submit your StreamingPro Application
