@@ -1,6 +1,6 @@
-StreamingPro will save state of InputStream when batch is completed, default in memory. If you have configured the path in HDFS,then it will be saved in HDFS.
+StreamingPro will save state of InputStream when every batch is completed, default in memory. If you have configured the path of HDFS,then it will be saved in HDFS.
 
-Recovery is activated when application  is restarted or job flows are changed by Rest API.
+Recovery make sure data consuming consistency when you  restart application  or  changes job flows with Rest API.
 
 For now , Recovery  only works on   DirectKafkaInputDStream or TestInputStream.
 
