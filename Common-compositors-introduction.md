@@ -54,6 +54,121 @@ More properties:
 |fetchSize|The JDBC fetch size, which determines how many rows to fetch per round trip. This can help performance on JDBC drivers which default to low fetch size (eg. Oracle with 10 rows).|
 
 
+### SingleColumnJSONCompositor(transformation)
+
+```
+{
+        "name": "streaming.core.compositor.spark.streaming.transformation.SingleColumnJSONCompositor",
+        "params": [{
+            "name": "a"
+          }]
+}
+```
+
+Suppose you have one line like `i am streaming pro`, then this compositor will wrap this line to JSon string '{"a":"i am streaming pro"}'. Of course ,you can define the column name.
+
+
+### JSONTableCompositor(transformation)
+
+```
+{
+        "name": "streaming.core.compositor.spark.streaming.transformation.JSONTableCompositor",
+        "params": [{
+            "tableName": "test"
+          }]
+}
+```
+
+Map JSon to Table, you can define table name by property "tableName".
+
+
+### SQLCompositor(transformation)
+
+```
+{
+        "name": "streaming.core.compositor.spark.streaming.transformation.SQLCompositor",
+        "params": [
+          {
+            "sql": "select a, \"5\" as b from test",
+            "outputTableName": "test2"
+          }
+        ]
+      }
+```
+
+### SQLPrintOutputCompositor(output)
+
+```
+{
+        "name": "streaming.core.compositor.spark.streaming.output.SQLPrintOutputCompositor",
+        "params": [{}]
+}
+```
+
+print output
+
+
+### SparkStreamingStrategy (strategy)
+
+```
+"strategy": "streaming.core.strategy.SparkStreamingStrategy",
+```
+
+Use this strategy  to build a job flow.
+
+### 
+
+### SparkStreamingStrategy (strategy)
+
+```
+"strategy": "streaming.core.strategy.SparkStreamingRefStrategy",
+```
+
+Use this strategy  to build a join table.
+
+for example:
+
+```
+"testJoinTable": {
+    "desc": "测试",
+    "strategy": "streaming.core.strategy.SparkStreamingRefStrategy",
+    "algorithm": [],
+    "ref": [],
+    "compositor": [
+      {
+        "name": "streaming.core.compositor.spark.source.MockJsonCompositor",
+        "params": [
+          {"a":"3"},
+          {"a":"4"},
+          {"a":"5"}
+        ]
+      },
+      {
+        "name": "streaming.core.compositor.spark.transformation.JSONTableCompositor",
+        "params": [
+          {
+            "tableName": "testJoinTable"
+          }
+        ]
+      }
+    ],
+    "configParams": {
+    }
+  }
+```
+
+Use this snippet, you have create a table named "testJoinTable". Now you can use it in other job flow with ref property configured.
+
+```
+"ref": [
+      "testJoinTable"
+    ],
+```
+
+
+
+
+
 
 
 
