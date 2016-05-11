@@ -11,6 +11,6 @@
   --executor-cores 2 \
     your-jar-path \
   -streaming.name 30 \
-  -streaming.duration 30\
-  -streaming.rest 
+  -streaming.duration 30 \
+  -streaming.rest true
 ```
