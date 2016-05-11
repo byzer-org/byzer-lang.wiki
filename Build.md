@@ -54,6 +54,10 @@ step 5
 ```
 mv resources-debug/stragegy.v2.json.example resources-debug/stragegy.v2.json
 Import StreamingPro to your IDE.
+
+or
+
+mvn -DskipTests clean deploy -Ponline,elasticsearch-support
 ```
 
 Tips:
