@@ -40,8 +40,7 @@ You can provide any data in `params` ,and every batch will read one of them in o
                   }]
 }
 ```
-
-This compositor is not for streaming,but just read data from database as external table.
+This compositor responsible for reading data from database as external table . 
 
 More properties:
 
@@ -65,6 +64,8 @@ More properties:
 }
 ```
 
+This compositor responsible for transforming log line to JSon format with specified column name.
+
 Suppose you have one line like `i am streaming pro`, then this compositor will wrap this line to JSon string '{"a":"i am streaming pro"}'. Of course ,you can define the column name.
 
 
@@ -79,7 +80,7 @@ Suppose you have one line like `i am streaming pro`, then this compositor will w
 }
 ```
 
-Map JSon to Table, you can define table name by property "tableName".
+Map JSon to Table named "tableName" which defined in params.
 
 
 ### SQLCompositor(transformation)
@@ -116,7 +117,7 @@ print output
 
 Use this strategy  to build a job flow.
 
-### 
+
 
 ### SparkStreamingStrategy (strategy)
 
@@ -164,7 +165,6 @@ Use this snippet, you have create a table named "testJoinTable". Now you can use
       "testJoinTable"
     ],
 ```
-
 
 
 
