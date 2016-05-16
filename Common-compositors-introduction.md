@@ -1,4 +1,6 @@
 
+Everything in StreamingPro is designed around compositors which describe the flow of streaming job and composed by strategy. Some powerful Compositor can have their own config file.  
+
 ### Kafka Compositor(Source Compositor)
 
 ```
@@ -165,7 +167,6 @@ Use this snippet, you have create a table named "testJoinTable". Now you can use
       "testJoinTable"
     ],
 ```
-
 
 
 
