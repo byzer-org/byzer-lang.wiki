@@ -1,16 +1,18 @@
 Cause for now, streamingpro needs you to compile some dependencies manually. So we provide some pre-build package.
 
+
 ```
 spark 1.5.1:
 
-address：   http://pan.baidu.com/s/1skNovY9
-code： 5i41
+地址：   http://pan.baidu.com/s/1jINITb4
+提取码： tgyt
 
 spark 1.6.1
 
-address：   http://pan.baidu.com/s/1i48B9A1
-code： jmeg
+地址：   http://pan.baidu.com/s/1o8b7DuM
+提取码： 2tk8
 ```
+
 
 Declare a job in file like `test.json`: 
 
