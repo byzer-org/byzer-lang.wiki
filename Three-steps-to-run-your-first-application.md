@@ -122,6 +122,7 @@ now summit you application and run：
   -streaming.name 30 \
   -streaming.duration 30 \
   -streaming.job.file.path hdfs://nodeserver:8020/tmp/test.json \
+  -streaming.spark.hadoop.fs.defaultFS hdfs://nodeserver:8020 \
   -streaming.rest true \
   -streaming.driver.port 9003
 ```
