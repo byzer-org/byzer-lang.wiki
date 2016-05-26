@@ -1,7 +1,7 @@
 ## Dynamically add Job via Rest API
 
 ```
-curl -XPOST 'http://127.0.0.1:9003/job/add?name=newjob' -d '
+curl -XPOST 'http://127.0.0.1:9902/runtime/spark/streaming/job/add?name=newjob' -d '
 {
     "desc": "测试",
     "strategy": "streaming.core.strategy.SparkStreamingStrategy",
