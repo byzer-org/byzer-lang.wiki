@@ -1,0 +1,1 @@
+curl -XGET 'http://driver:9003/runtime/spark/streaming/stop'
