@@ -11,5 +11,5 @@
 | streaming.kafka.offsetPath | (none)| where Kafka offset will be saved. if not set, offset will be saved in memory  | 
 | streaming.driver.port | 9003| Driver port   | 
 | streaming.spark.hadoop.* |(none)| hadoop configuration,eg. -streaming.spark.hadoop.fs.defaultFS hdfs://name:8020  | 
-
+| streaming.job.file.path |(none)| load job config file from HDFS path  | 
 
