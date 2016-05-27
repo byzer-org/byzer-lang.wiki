@@ -9,6 +9,7 @@
 | streaming.rest |true/false,default is false | enable rest api|
 | streaming.checkpoint | (none)| checkpoint path | 
 | streaming.kafka.offsetPath | (none)| where Kafka offset will be saved. if not set, offset will be saved in memory  | 
-
+| streaming.driver.port | 9003| Driver port   | 
+| streaming.spark.hadoop.* |(none)| hadoop configuration,eg. -streaming.spark.hadoop.fs.defaultFS hdfs://name:8020  | 
 
 
