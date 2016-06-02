@@ -139,11 +139,6 @@ Run local mode:
  ./bin/spark-submit \
   --class streaming.core.StreamingApp \
   --master local[2] \
-  --executor-memory 5G \
-  --driver-memory 6G \
-  --conf "spark.locality.wait=10ms" \
-  --num-executors 10 \
-  --executor-cores 2 \
   /Users/allwefantasy/CSDNWorkSpace/streamingpro/target/streamingpro-0.1.1-SNAPSHOT-online.jar \
   -streaming.name 30 \
   -streaming.duration 30 \
