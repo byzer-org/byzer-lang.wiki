@@ -142,7 +142,7 @@ Run local mode:
   /Users/allwefantasy/CSDNWorkSpace/streamingpro/target/streamingpro-0.1.1-SNAPSHOT-online.jar \
   -streaming.name 30 \
   -streaming.duration 30 \
-  -streaming.job.file.path file://tmp/test.json \
+  -streaming.job.file.path file:///tmp/test.json \
   -streaming.rest true \
   -streaming.driver.port 9003
 ```
