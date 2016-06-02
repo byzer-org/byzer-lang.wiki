@@ -132,3 +132,22 @@ you can now find driver address in spark ui and add port 9003 to view welcome pa
 ```
 http://driver:9003/index
 ```
+
+Run local mode:
+
+```
+ ./bin/spark-submit \
+  --class streaming.core.StreamingApp \
+  --master local[2] \
+  --executor-memory 5G \
+  --driver-memory 6G \
+  --conf "spark.locality.wait=10ms" \
+  --num-executors 10 \
+  --executor-cores 2 \
+  /Users/allwefantasy/CSDNWorkSpace/streamingpro/target/streamingpro-0.1.1-SNAPSHOT-online.jar \
+  -streaming.name 30 \
+  -streaming.duration 30 \
+  -streaming.job.file.path file://tmp/test.json \
+  -streaming.rest true \
+  -streaming.driver.port 9003
+```
