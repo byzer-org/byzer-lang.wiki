@@ -111,6 +111,37 @@ Map JSon to Table named "tableName" which defined in params.
 print output
 
 
+### SQLESOutputCompositor(output)
+
+```
+{
+        "name":"streaming.core.compositor.spark.streaming.output.SQLESOutputCompositor",
+        "params":[
+          {
+            "es.nodes":"",
+            "es.resource":"",
+            "es.mapping.include":"",
+            "timeFormat":"yyyyMMdd"
+          }
+        ]
+}
+```
+
+if timeFormat configured,then the index name will be es.resource_yyyyMMdd
+
+### JavaMapToJSONCompositor
+
+```
+ {
+        "name": "streaming.core.compositor.spark.streaming.transformation.JavaMapToJSONCompositor",
+        "params": [
+          {
+          }
+        ]
+      },
+```
+convert java map to JSON. So we can use `JSONTableCompositor` to register table.
+
 ### SparkStreamingStrategy (strategy)
 
 ```
@@ -167,7 +198,6 @@ Use this snippet, you have create a table named "testJoinTable". Now you can use
       "testJoinTable"
     ],
 ```
-
 
 
 
