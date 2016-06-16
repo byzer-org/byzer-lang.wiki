@@ -22,7 +22,7 @@ spark 1.6.1:
 
 ```shell
  ./bin/spark-submit   --class streaming.core.StreamingApp \
---master yarn-cluster\
+--master yarn-cluster \
 /Users/allwefantasy/CSDNWorkSpace/streamingpro/target/streamingpro-0.1.6-SNAPSHOT-dev-1.5.1.jar    \
 -streaming.name sql    \
 -streaming.platform spark   \
@@ -42,7 +42,7 @@ http://driver:9004/sqlui
 
 ```shell
  ./bin/spark-submit   --class streaming.core.StreamingApp \
---master local[2]\
+--master local[2] \
 /Users/allwefantasy/CSDNWorkSpace/streamingpro/target/streamingpro-0.1.6-SNAPSHOT-dev-1.5.1.jar    \
 -streaming.name sql    \
 -streaming.platform spark   \
