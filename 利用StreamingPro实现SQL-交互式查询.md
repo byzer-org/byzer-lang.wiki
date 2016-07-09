@@ -3,15 +3,8 @@ join查询等。
 
 ```
 
-spark 1.5.1
-
-地址：   http://pan.baidu.com/s/1skFhRNR
-提取码： 6444
-
-spark 1.6.1:
-
-地址：   http://pan.baidu.com/s/1bGsyuE
-提取码： hp6d
+Spark 1.5.1 链接: http://pan.baidu.com/s/1qYu2Fco 密码: efb9
+Spark 1.6.1 链接: http://pan.baidu.com/s/1kVCTJE3 密码: rhss
 
 ```
 
