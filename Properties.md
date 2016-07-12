@@ -13,3 +13,5 @@
 | streaming.spark.hadoop.* |(none)| hadoop configuration,eg. -streaming.spark.hadoop.fs.defaultFS hdfs://name:8020  | 
 | streaming.job.file.path |(none)| load job config file from HDFS path  | 
 | streaming.jobs |(none)| job names which you want to run in startup  | 
+| streaming.zk.servers |(none)| when using spark as SQL service, you can configure zookeeper and streamingpro will register the driver address and port to zookeeper | 
+| streaming.zk.conf_root_dir |(none)| zookeeper path | 
