@@ -1,17 +1,7 @@
 Cause for now, streamingpro needs you to compile some dependencies manually. So we provide some pre-build package.
 
 
-```
-spark 1.5.1:
-
-地址：   http://pan.baidu.com/s/1jINITb4
-提取码： tgyt
-
-spark 1.6.1
-
-地址：   http://pan.baidu.com/s/1o8b7DuM
-提取码： 2tk8
-```
+[download link](https://github.com/allwefantasy/streamingpro#downloads)
 
 
 Declare a job in file like `test.json`: 
@@ -90,7 +80,7 @@ Declare a job in file like `test.json`:
         ]
       },
       {
-        "name": "streaming.core.compositor.spark.transformation.JSONTableCompositor",
+        "name": "streaming.core.compositor.spark.transformation.JSONRefTableCompositor",
         "params": [
           {
             "tableName": "testJoinTable"
