@@ -9,8 +9,7 @@
 
 * 下载StreamingPro
 
-> 1.5.1 链接: http://pan.baidu.com/s/1qYu2Fco 密码: efb9
-> 1.6.1 链接: http://pan.baidu.com/s/1kVCTJE3 密码: rhss
+[download link](https://github.com/allwefantasy/streamingpro#downloads)
 
  我们假设您将文件放在了/tmp目录下。
 
