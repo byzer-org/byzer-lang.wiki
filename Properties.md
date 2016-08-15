@@ -15,3 +15,6 @@
 | streaming.jobs |(none)| job names which you want to run in startup  | 
 | streaming.zk.servers |(none)| when using spark as SQL service, you can configure zookeeper and streamingpro will register the driver address and port to zookeeper | 
 | streaming.zk.conf_root_dir |(none)| zookeeper path | 
+| streaming.sql.source.path |(none)| SQLSourceCompositor path | 
+| streaming.sql.out.path |(none)| SQLOutputCompositor path | 
+| streaming.sql.params.[param-name] |(none)| sql in CompositorHelper can have variant expression,eg select * from :table, then :table can be replace by param-name with the same name | 
