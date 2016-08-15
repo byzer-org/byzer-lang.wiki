@@ -7,6 +7,8 @@
 | streaming.master | (none) required | equal to  spark.master | 
 | streaming.duration | 10 seconds| duration in spark streaming | 
 | streaming.rest |true/false,default is false | enable rest api|
+| streaming.spark.service |true/false,default is false | as a SQL Service if true,also,streaming.platform should be spark|
+| streaming.platform | spark/spark-streaming,default is spark-streaming | to run as batch program or streaming program|
 | streaming.checkpoint | (none)| checkpoint path | 
 | streaming.kafka.offsetPath | (none)| where Kafka offset will be saved. if not set, offset will be saved in memory  | 
 | streaming.driver.port | 9003| Driver port   | 
