@@ -56,9 +56,14 @@ mv resources-debug/stragegy.v2.json.example resources-debug/stragegy.v2.json
 
 Import StreamingPro to your IDE.
 
-or
+or deploy to your maven:
 
 mvn -DskipTests clean deploy -Ponline,elasticsearch-support
+
+or build your ower package:
+
+mvn clean -Ponline -Pspark-2.0.0 -Pbuild-distr package
+mvn clean -Ponline -Pspark-1.6.1 -Pbuild-distr package
 ```
 
 Tips:
