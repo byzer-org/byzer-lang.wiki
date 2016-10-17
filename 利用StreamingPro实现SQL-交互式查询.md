@@ -9,9 +9,19 @@
 
 * 下载StreamingPro
 
-[download link](https://github.com/allwefantasy/streamingpro#downloads)
+[README中有下载地址](https://github.com/allwefantasy/streamingpro)
+
+如果你使用了 Spark 2.0 版本，则要下载对应页面上的Spark 安装包。因为目前Spark 2.0 默认支持Scala 2.11。我提供了一个机遇Scala 2.10版本的。
 
  我们假设您将文件放在了/tmp目录下。
+
+同时建立一个只有test.json,下里面的内容有：
+
+```
+{}
+```
+
+假设你把它放在了/tmp目录。
 
 ## 启动StreamingPro
 
@@ -24,8 +34,9 @@ cd  $SPARK_HOME
 ./bin/spark-submit   --class streaming.core.StreamingApp \
 --master local[2] \
 --name sql-interactive \
-/tmp/streamingpro-0.2.1-SNAPSHOT-dev-1.6.1.jar    \
+/tmp/streamingpro-0.4.1-SNAPSHOT-online-1.6.1.jar    \
 -streaming.name sql-interactive    \
+-streaming.job.file.path file:///tmp/test.json \
 -streaming.platform spark   \
 -streaming.rest true   \
 -streaming.driver.port 9004   \
@@ -73,6 +84,7 @@ cd  $SPARK_HOME
 -streaming.name sql-interactive    \
 -streaming.platform spark   \
 -streaming.rest true   \
+-streaming.job.file.path file:///tmp/test.json \
 -streaming.driver.port 9004   \
 -streaming.spark.service true
 ```
