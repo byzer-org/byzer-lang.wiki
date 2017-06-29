@@ -3,7 +3,6 @@
 Since this project  depends on 
 
 * [ServiceFramework](https://github.com/allwefantasy/ServiceFramework.git)
-* [ServiceframeworkDispatcher](https://github.com/allwefantasy/ServiceframeworkDispatcher.git)
 
 you should install them in your local maven repository/private maven repository to resolve the dependency issue.
 
@@ -15,20 +14,10 @@ git clone https://github.com/allwefantasy/ServiceFramework.git
 cd ServiceFramework
 mvn install -Pscala-2.11 -Pjetty-9 -Pweb-include-jetty-9
 //if you wanna use spark 1.6, then build as follow commands:
-
 ./dev/change-version-to-2.10.sh
 mvn install -Pscala-2.10 -Pjetty-9 -Pweb-include-jetty-9
 ```
-
 step 2
-
-```
-git clone https://github.com/allwefantasy/ServiceframeworkDispatcher.git
-cd ServiceframeworkDispatcher
-mvn -DskipTests clean install
-```
-
-step 3 
 
 ```
 git clone https://github.com/allwefantasy/streamingpro.git
