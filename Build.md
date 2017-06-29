@@ -13,7 +13,11 @@ Step 1
 ```
 git clone https://github.com/allwefantasy/ServiceFramework.git
 cd ServiceFramework
-mvn install -Pscala-2.11 -Pjetty-8 -Pweb-include-jetty-8
+mvn install -Pscala-2.11 -Pjetty-9 -Pweb-include-jetty-9
+//if you wanna use spark 1.6, then build as follow commands:
+
+./dev/change-version-to-2.10.sh
+mvn install -Pscala-2.10 -Pjetty-9 -Pweb-include-jetty-9
 ```
 
 step 2
@@ -28,18 +32,9 @@ step 3
 
 ```
 git clone https://github.com/allwefantasy/streamingpro.git
-
-```
-
-step 5
-build your ower package:
-```
-spark 1.6.*
-
+// for spark 1.6.*
 mvn clean package  -pl streamingpro-spark -am  -Ponline -Pscala-2.10  -Pcarbondata -Phive-thrift-server -Pspark-1.6.1 -Pshade
-
-spark 2.*
-
-mvn clean package  -pl streamingpro-spark-2.0 -am  -Ponline -Pscala-2.11  -Phive-thrift-server -Pspark-2.1.0 -Pshade  -Pcarbondata-1.1.0
-
+// for spark 2.*
+mvn clean package  -pl streamingpro-spark-2.0 -am  -Ponline -Pscala-2.11  -Phive-thrift-server -Pspark-2.1.0 -Pshade 
 ```
+
