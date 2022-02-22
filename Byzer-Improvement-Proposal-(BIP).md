@@ -109,7 +109,7 @@ Labels：processing、complete、help wanted、...
 
 ## 兼容性
 
-是否存在兼容性问题，已经如何解决。
+是否存在兼容性问题，以及如何解决。
 
 ## 测试计划
 
