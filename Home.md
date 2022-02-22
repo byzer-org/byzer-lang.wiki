@@ -1,1 +1,1 @@
-Welcome to the streamingpro wiki!
+Welcome to the Byzer-lang wiki!
