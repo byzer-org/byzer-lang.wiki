@@ -85,11 +85,16 @@ Labels：processing、complete、help wanted、...
 
 ## BIP 设计文档的模板
 ```
+Status: DISCUSSION
+Author: hellozepp
+Contributor: hellozepp
+Date: 2022.02.24
+Issue: #1234
+Pull Requests: #1234
 
 ## 背景
 
-解释为什么需要这种改变，它会给 Byzer 带来什么好处
-以及它试图解决什么问题。
+
 
 ## 预期收益
 
