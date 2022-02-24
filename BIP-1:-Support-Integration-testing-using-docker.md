@@ -54,7 +54,7 @@ Byzer缺少一个可以进行集群测试的流程，存在以下的一些问题
 sh -x dev/run-test.sh 3.0
 ```
 
-4) 效果演示
+3) 效果演示
 it模块会依次启动hadoop3和byzer-lang容器，可以在控制台看到hadoop的启动日志：
 
 ![lL9DVnmI1n](https://user-images.githubusercontent.com/20615623/155519666-c61ef5e8-996e-4991-8cc1-cfc97c4f5a54.png)
@@ -80,7 +80,7 @@ byzer-lang启动日志：
 
 ## 技术设计
 
-1) github Action + scalatest + testcontainer + docker
+1)  github Action + scalatest + testcontainer + docker
 
 ![image](https://user-images.githubusercontent.com/20615623/155623040-4a0d1143-bb0d-4281-bdbf-cb2c42d3ea19.png)
 
