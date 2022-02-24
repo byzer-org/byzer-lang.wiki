@@ -80,9 +80,11 @@ byzer-lang启动日志：
 
 ## 技术设计
 
-![image](https://user-images.githubusercontent.com/20615623/155620138-3ab4b4ab-b305-431a-9f51-38b9dd942737.png)
+![image](https://user-images.githubusercontent.com/20615623/155620988-ec61e131-28fa-45e7-be3a-63332a8b47ba.png)
 
 1) github Action + scalatest + testcontainer + docker
+
+【设计中】
 
 ## 兼容性
 
