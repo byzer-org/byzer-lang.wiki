@@ -60,17 +60,23 @@ sh -x dev/run-test.sh 3.0
 
 4) 效果演示
 it模块会依次启动hadoop3和byzer-lang容器，可以在控制台看到hadoop的启动日志：
+
 ![lL9DVnmI1n](https://user-images.githubusercontent.com/20615623/155519666-c61ef5e8-996e-4991-8cc1-cfc97c4f5a54.png)
 
 byzer-lang启动日志：
+
 ![middle_img_v2_482b6ac1-1aae-4149-a139-863a1c2e41fg](https://user-images.githubusercontent.com/20615623/155519786-53355579-11c8-40da-8813-16b8b502fb65.png)
 
 启动完成后，将会看到3个docker实例：
+
 ![middle_img_v2_7eb03599-af71-4c2a-a8fb-5f4e636131eg](https://user-images.githubusercontent.com/20615623/155519753-d3ddc060-b9fb-4cd9-bc72-f68e5f3d4140.png)
+
 实际是多套容器模拟的集群，然后日志收集到测试任务里面，这样就可以像local测试一样测试yarn环境。
 
 在测试任务ComposeSpec中，实际上是模拟的http任务提交到container。同样我们可以在容器运行成功后手动访问该web入口：
+
 ![middle_img_v2_0319edb5-0fbb-44dc-803d-bdc01c114f9g](https://user-images.githubusercontent.com/20615623/155520088-199a19d4-315f-4e59-bcdb-e72fd1bd142a.png)
+
 > 注意，端口号为随机生成，需要从testcontainer的API获取。
 
 最后，测试运行成功，容器会自动销毁。整个流程从启动容器到测试和销毁用时8-10分钟（image已经安装好的情况）。
