@@ -80,9 +80,9 @@ byzer-lang启动日志：
 
 ## 技术设计
 
-![image](https://user-images.githubusercontent.com/20615623/155620988-ec61e131-28fa-45e7-be3a-63332a8b47ba.png)
-
 1) github Action + scalatest + testcontainer + docker
+
+![image](https://user-images.githubusercontent.com/20615623/155623040-4a0d1143-bb0d-4281-bdbf-cb2c42d3ea19.png)
 
 引入 maven 依赖如下：
 
