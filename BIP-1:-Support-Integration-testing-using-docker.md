@@ -84,11 +84,70 @@ byzer-lang启动日志：
 
 1) github Action + scalatest + testcontainer + docker
 
-【设计中】
+引入 maven 依赖如下：
+
+```
+        <dependency>
+            <groupId>org.scalatest</groupId>
+            <artifactId>scalatest_${scala.binary.version}</artifactId>
+            <version>${scalatest.version}</version>
+            <scope>test</scope>
+        </dependency>
+       <dependency>
+            <groupId>org.scalactic</groupId>
+            <artifactId>scalactic_${scala.binary.version}</artifactId>
+            <version>${scalatest.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.dimafeng</groupId>
+            <artifactId>testcontainers-scala_${scala.binary.version}</artifactId>
+            <version>0.40.2</version>
+            <scope>test</scope>
+        </dependency>
+
+```
+
+提取公共方法，抽象3个容器实例的通用类：`ByzerLangContainer`、`ChaosContainer`、`HadoopContainer`
+
+统一管理容器的通用类：`ByzerCluster`
+
+API使用方式：
+- 集成scalatest提供的启动类已经日志等特质：class <测试类> extends FlatSpec with Suite with BeforeAndAfterAll with Logging
+
+- 初始化集群参数：`cluster = ByzerCluster.forSpec()`
+
+- 启动及其环境：`cluster.start()`
+
+- 启动完成后，进行脚本自动化测试：
+```
+ "javaContainer" should "retrieve non-0 port for any of services" in {
+     val url = "http://" + javaContainer.getHost + ":" + javaContainer.getMappedPort(9003) + "/run/script"
+     val sql = "select 1 as a,'jack' as b as bbc;"
+     val owner = "admin"
+     val (status, result) = FunctionsUtils._http(url, "post", Map("sql" -> sql, "owner" -> owner, "jobName" -> jobName),
+        Map("Content-Type" -> "application/x-www-form-urlencoded"), Map()
+      )
+ }
+```
+
+- 测试完成后手动清理：`cluster.stop()`
+
+2）dockerClient日志拉取和存证
+
+参考实现方法：`tailContainerLog(this)`
+
+
+
+3）Byzer自动化工具
+
+参考实现方法：`FunctionsUtils._http`
+
 
 ## 兼容性
 
-仅支持spark3版本的byzer on yarn测试
+仅支持spark3版本的 `byzer on yarn` 测试
 
 ## 测试计划
 
