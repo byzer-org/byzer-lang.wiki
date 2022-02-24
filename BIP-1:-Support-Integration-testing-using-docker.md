@@ -1,8 +1,8 @@
 Status: DISCUSSION
 
-Author: hellozepp
+Author: @hellozepp
 
-Contributor: hellozepp
+Contributor: @hellozepp
 
 Date: 2022.02.24
 
