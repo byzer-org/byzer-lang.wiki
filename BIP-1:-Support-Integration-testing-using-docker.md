@@ -1,12 +1,12 @@
-Status: DISCUSSION
+**Status**: DISCUSSION
 
-Author: @hellozepp
+**Author**: _@hellozepp_
 
-Contributor: @hellozepp
+**Contributor**: _@hellozepp_
 
-Date: 2022.02.24
+**Date**: 2022.02.24
 
-Pull Requests: byzer-lang [#1702](https://github.com/byzer-org/byzer-lang/pull/1702) ,byzer-build [#22](https://github.com/byzer-org/byzer-build/pull/22)
+**Pull Requests**: byzer-lang [#1702](https://github.com/byzer-org/byzer-lang/pull/1702) ,byzer-build [#22](https://github.com/byzer-org/byzer-build/pull/22)
 
 
 ## 背景
@@ -36,9 +36,9 @@ Byzer缺少一个可以进行集群测试的流程，存在以下的一些问题
   - 集成测试支持本地和github上通过docker进行yarn集群测试
 
 
-## Dev 分支使用介绍
+## 使用介绍
 
-为方便演示，提交发布一个实验使用的分支，下面介绍详细使用方式。
+> 注意：代码已经更新为预发布版本，Dev演示分支的代码已经删掉。
 
 前提条件：
 - 我们的打包脚本仅支持Python3环境，如果需要多版本请先安装conda并使用
@@ -80,7 +80,9 @@ byzer-lang启动日志：
 
 ## 技术设计
 
-【整理中】
+![image](https://user-images.githubusercontent.com/20615623/155620138-3ab4b4ab-b305-431a-9f51-38b9dd942737.png)
+
+1) github Action + scalatest + testcontainer + docker
 
 ## 兼容性
 
