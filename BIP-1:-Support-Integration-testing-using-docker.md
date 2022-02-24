@@ -80,7 +80,7 @@ byzer-lang启动日志：
 
 ## 技术设计
 
-1)  github Action + scalatest + testcontainer + docker
+1. Github Action + testcontainer + Docker
 
 ![image](https://user-images.githubusercontent.com/20615623/155623040-4a0d1143-bb0d-4281-bdbf-cb2c42d3ea19.png)
 
@@ -134,13 +134,13 @@ API使用方式：
 
 - 测试完成后手动清理：`cluster.stop()`
 
-2）dockerClient日志拉取和存证
+2. dockerClient日志拉取和存证
 
 参考实现方法：`tailContainerLog(this)`
 
 
 
-3）Byzer自动化工具
+3. Byzer自动化工具
 
 参考实现方法：`FunctionsUtils._http`
 
