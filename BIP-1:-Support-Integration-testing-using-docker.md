@@ -136,7 +136,10 @@ API使用方式：
 
 2. dockerClient日志拉取和存证
 
-参考实现方法：`tailContainerLog(this)`
+日志拉取参考实现方法：`ChaosContainer.tailContainerLog(container: GenericContainer)`
+日志存证参考实现方法：`DockerUtils.runCommandAsyncWithLogging`，存在会把日志打包存储到classpath的target下面
+![image](https://user-images.githubusercontent.com/20615623/155693579-0e5f5245-fcbc-426d-b1f9-dc2aa173062e.png)
+
 
 
 
