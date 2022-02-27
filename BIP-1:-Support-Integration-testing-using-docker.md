@@ -1,3 +1,176 @@
+**Status**: MERGED
+
+**Author**: _@hellozepp_
+
+**Contributor**: _@hellozepp_
+
+**Date**: 2022.02.24
+
+**Pull Requests**: byzer-lang [#1702](https://github.com/byzer-org/byzer-lang/pull/1702) ,byzer-build [#22](https://github. com/byzer-org/byzer-build/pull/22)
+
+> 中文版本在文章下面描述。
+
+
+## Motivation
+
+`Byzer` lacks a process for cluster testing of `yarn` and `ray`, there are some problems as follows:
+
+1) It is often reported that the `Byzer on local` mode is normal, but there will be problems when submitting to `yarn`.
+
+2) After `Pull Requests` is submitted, it is difficult for regular `scalatest` local tests to discover potential problems that may exist in the cluster environment.
+
+3) The manual test before release lacks the `yarn` test environment and the `yarn` environment for automated release testing.
+
+## Goal
+
+- Improve the `CI` process, support integration tests triggered by `PR` that can automatically run in the `yarn` environment
+
+
+## Change point
+
+1) Change modules: byzer-build, streamingpro-it
+
+2) Changes:
+
+  - byzer-build project supports building `Byzer on yarn` images
+
+  - Integration testing supports `yarn` cluster testing via docker locally and on github
+
+
+## Implementation
+
+Preconditions:
+- Our packaging script only supports Python3 environment, if you need multiple versions, please install `conda` first and use .
+
+
+1) Install Docker Desktop: Download the installation package suitable for your operating system from [Docker official website](https://www.docker.com/products/docker-desktop), install and use it.
+
+2) Test
+- Start test class streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite in IDE
+
+- or via the `maven` command
+````
+sh -x dev/run-test.sh 3.0
+````
+
+3) Effect demonstration
+The it module will start the hadoop3 and byzer-lang containers in turn. You can see the hadoop startup log in the console:
+
+![lL9DVnmI1n](https://user-images.githubusercontent.com/20615623/155519666-c61ef5e8-996e-4991-8cc1-cfc97c4f5a54.png)
+
+byzer-lang startup log:
+
+![middle_img_v2_482b6ac1-1aae-4149-a139-863a1c2e41fg](https://user-images.githubusercontent.com/20615623/155519786-53355579-11c8-40da-8813-16b8b502fb65.png)
+
+After startup, you will see 3 docker instances:
+
+![middle_img_v2_7eb03599-af71-4c2a-a8fb-5f4e636131eg](https://user-images.githubusercontent.com/20615623/155519753-d3ddc060-b9fb-4cd9-bc72-f68e5f3d4140.png)
+
+In fact, it is a cluster simulated by multiple sets of containers, and then the logs are collected into the test task, so that the yarn environment can be tested like a local test.
+
+In the test task `ByzerScriptTestSuite`, the simulated http task is actually submitted to the container. Similarly, we can manually access the web entry after the container runs successfully:
+
+![middle_img_v2_0319edb5-0fbb-44dc-803d-bdc01c114f9g](https://user-images.githubusercontent.com/20615623/155520088-199a19d4-315f-4e59-bcdb-e72fd1bd142a.png)
+
+> Note that the port number is randomly generated and needs to be obtained from the API of `testcontainer`.
+
+Finally, the test runs successfully and the container is automatically destroyed. The whole process from starting the container to testing and destroying takes 8-10 minutes (the image is already installed).
+
+
+## Technical Design
+
+1. Github Action + testcontainer + Docker
+
+![image](https://user-images.githubusercontent.com/20615623/155623040-4a0d1143-bb0d-4281-bdbf-cb2c42d3ea19.png)
+
+Import maven dependencies as follows:
+
+````
+        <dependency>
+            <groupId>org.scalatest</groupId>
+            <artifactId>scalatest_${scala.binary.version}</artifactId>
+            <version>${scalatest.version}</version>
+            <scope>test</scope>
+        </dependency>
+       <dependency>
+            <groupId>org.scalactic</groupId>
+            <artifactId>scalactic_${scala.binary.version}</artifactId>
+            <version>${scalatest.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.dimafeng</groupId>
+            <artifactId>testcontainers-scala_${scala.binary.version}</artifactId>
+            <version>0.40.2</version>
+            <scope>test</scope>
+        </dependency>
+
+````
+
+Extract public methods and abstract common classes for 3 container instances: `ByzerLangContainer`, `ChaosContainer`, `HadoopContainer`
+
+Generic class for unified management of containers: `ByzerCluster`
+
+How to use the API:
+- Integrate the startup class provided by scalatest and logging and other traits: class <test class> extends FlatSpec with Suite with BeforeAndAfterAll with Logging
+
+- Initialize cluster parameters: `cluster = ByzerCluster.forSpec()`
+
+- Start and its environment: `cluster.start()`
+
+- After the startup is complete, perform script automation testing:
+````
+ "javaContainer" should "retrieve non-0 port for any of services" in {
+     val url = "http://" + javaContainer.getHost + ":" + javaContainer.getMappedPort(9003) + "/run/script"
+     val sql = "select 1 as a,'jack' as b as bbc;"
+     val owner = "admin"
+     val (status, result) = FunctionsUtils._http(url, "post", Map("sql" -> sql, "owner" -> owner, "jobName" -> jobName),
+        Map("Content-Type" -> "application/x-www-form-urlencoded"), Map()
+      )
+ }
+````
+
+- Manual cleanup after tests are done: `cluster.stop()`
+
+2. dockerClient log pull and certificate
+
+Log pull reference implementation method: `ChaosContainer.tailContainerLog(container: GenericContainer)`
+Log storage certificate reference implementation method: `DockerUtils.runCommandAsyncWithLogging`, the existence will package the log and store it under the target of the classpath
+![image](https://user-images.githubusercontent.com/20615623/155693579-0e5f5245-fcbc-426d-b1f9-dc2aa173062e.png)
+
+
+
+
+3. Byzer Automation Tool
+
+Reference implementation method: `FunctionsUtils._http`
+
+
+## Compatibility
+
+Only supports spark3 version of `byzer on yarn` test
+
+## Test Plan
+
+- Test whether the spark2 environment can be skipped normally
+
+- Test if PR tests have enough resources
+
+- Test whether the main link, hadoop3 and byzer-lang containers are started normally, and whether http requests can be received normally
+
+- Whether the startup log can be found in the target after the test result
+
+- When the tar package of byzer does not exist, will the user be prompted to package it in the test first?
+
+
+> The following is the Chinese translation of the BIP
+
+
+------------------------------------------
+
+
+
 **Status**: DISCUSSION
 
 **Author**: _@hellozepp_
