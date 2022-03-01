@@ -6,7 +6,7 @@
 
 **Date**: 2022.02.24
 
-**Pull Requests**: byzer-lang [#1702](https://github.com/byzer-org/byzer-lang/pull/1702) ,byzer-build [#23](https://github. com/byzer-org/byzer-build/pull/23)
+**Pull Requests**: byzer-lang [#1702](https://github.com/byzer-org/byzer-lang/pull/1702) ,byzer-build [#23](https://github.com/byzer-org/byzer-build/pull/23)
 
 > 中文版本在文章下面描述。
 
