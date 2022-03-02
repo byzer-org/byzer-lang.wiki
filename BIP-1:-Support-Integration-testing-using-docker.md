@@ -184,18 +184,18 @@ Only supports spark3 version of `byzer on yarn` test
 
 ## 背景
 
-Byzer缺少一个可以进行集群测试的流程，存在以下的一些问题：
+Byzer 缺少一个可以进行集群测试的流程，存在以下的一些问题：
 
-1）经常会有人反馈Byzer local模式正常，提交到yarn上就会有问题的case
+1）经常会有人反馈Byzer local 模式正常，提交到 yarn 上就会有问题的 case
 
-2）PR 提交后常规的scalatest本地测试很难发现集群环境潜在的问题
+2）PR 提交后常规的 scalatest 本地测试很难发现集群环境潜在的问题
 
-3）发布前人工测试缺少yarn测试的环境，缺少yarn环境自动化发版测试
+3）发布前人工测试缺少 yarn 测试的环境，缺少 yarn 环境自动化发版测试
 
 
 ## 预期收益
 
-- 完善CI流程，支持可以自动跑在yarn环境的PR触发的集成测试
+- 完善 CI 流程，支持可以自动跑在 yarn 环境的 PR 触发的集成测试
 
 
 ## 变更点
@@ -204,50 +204,50 @@ Byzer缺少一个可以进行集群测试的流程，存在以下的一些问题
 
 2）变更内容：
 
-  - byzer-build支持构建Byzer on yarn的镜像
+  - byzer-build 支持构建 Byzer on yarn 的镜像
 
-  - 集成测试支持本地和github上通过docker进行yarn集群测试
+  - 集成测试支持本地和 github 上通过 docker 进行 yarn 集群测试
 
 
 ## 使用介绍
 
 
 前提条件：
-- 我们的打包脚本仅支持Python3环境，如果需要多版本请先安装conda并使用
+- 我们的打包脚本仅支持 Python3 环境，如果需要多版本请先安装 conda 并使用
 
 
-1）安装docker Desktop：从 [Docker 官网](https://www.docker.com/products/docker-desktop) 下载适配您操作系统的安装包，安装并使用。
+1）安装 Docker Desktop：从 [Docker 官网](https://www.docker.com/products/docker-desktop) 下载适配您操作系统的安装包，安装并使用。
 
 2）测试
-- IDE中启动测试类 streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite
+- IDE 中启动测试类 streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite
 
-- 或者通过maven命令启动
+- 或者通过 maven 命令启动
 ```
 sh -x dev/run-test.sh 3.0
 ```
 
 3) 效果演示
-it模块会依次启动hadoop3和byzer-lang容器，可以在控制台看到hadoop的启动日志：
+it模块会依次启动 hadoop3 和 byzer-lang 容器，可以在控制台看到 hadoop 的启动日志：
 
 ![lL9DVnmI1n](https://user-images.githubusercontent.com/20615623/155519666-c61ef5e8-996e-4991-8cc1-cfc97c4f5a54.png)
 
-byzer-lang启动日志：
+byzer-lang 启动日志：
 
 ![middle_img_v2_482b6ac1-1aae-4149-a139-863a1c2e41fg](https://user-images.githubusercontent.com/20615623/155519786-53355579-11c8-40da-8813-16b8b502fb65.png)
 
-启动完成后，将会看到3个docker实例：
+启动完成后，将会看到3个 Docker 实例：
 
 ![middle_img_v2_7eb03599-af71-4c2a-a8fb-5f4e636131eg](https://user-images.githubusercontent.com/20615623/155519753-d3ddc060-b9fb-4cd9-bc72-f68e5f3d4140.png)
 
-实际是多套容器模拟的集群，然后日志收集到测试任务里面，这样就可以像local测试一样测试yarn环境。
+实际是多套容器模拟的集群，然后日志收集到测试任务里面，这样就可以像 local 测试一样测试 yarn 环境。
 
-在测试任务ByzerScriptTestSuite中，实际上是模拟的http任务提交到container。同样我们可以在容器运行成功后手动访问该web入口：
+在测试任务 ByzerScriptTestSuite 中，实际上是模拟的 http 任务提交到 container。同样我们可以在容器运行成功后手动访问该 web 入口：
 
 ![middle_img_v2_0319edb5-0fbb-44dc-803d-bdc01c114f9g](https://user-images.githubusercontent.com/20615623/155520088-199a19d4-315f-4e59-bcdb-e72fd1bd142a.png)
 
-> 注意，端口号为随机生成，需要从testcontainer的API获取。
+> 注意，端口号为随机生成，需要从 testcontainer 的 API 获取。
 
-最后，测试运行成功，容器会自动销毁。整个流程从启动容器到测试和销毁用时8-10分钟（image已经安装好的情况）。
+最后，测试运行成功，容器会自动销毁。整个流程从启动容器到测试和销毁用时 8-10 分钟（image 已经安装好的情况）。
 
 
 ## 技术设计
@@ -286,7 +286,7 @@ byzer-lang启动日志：
 统一管理容器的通用类：`ByzerCluster`
 
 API使用方式：
-- 集成scalatest提供的启动类已经日志等特质：class <测试类> extends FlatSpec with Suite with BeforeAndAfterAll with Logging
+- 集成 scalatest 提供的启动类以及日志等特质：class <测试类> extends FlatSpec with Suite with BeforeAndAfterAll with Logging
 
 - 初始化集群参数：`cluster = ByzerCluster.forSpec()`
 
@@ -309,7 +309,8 @@ API使用方式：
 2. dockerClient日志拉取和存证
 
 日志拉取参考实现方法：`ChaosContainer.tailContainerLog(container: GenericContainer)`
-日志存证参考实现方法：`DockerUtils.runCommandAsyncWithLogging`，存在会把日志打包存储到classpath的target下面
+
+日志存证参考实现方法：`DockerUtils.runCommandAsyncWithLogging`，会把日志打包存储到 classpath 的 target 下面
 ![image](https://user-images.githubusercontent.com/20615623/155693579-0e5f5245-fcbc-426d-b1f9-dc2aa173062e.png)
 
 
@@ -322,16 +323,16 @@ API使用方式：
 
 ## 兼容性
 
-仅支持spark3版本的 `byzer on yarn` 测试
+仅支持 spark3 版本的 `byzer on yarn` 测试
 
-## 测试计划
+## 测试要点
 
-- 测试spark2环境是否可以正常跳过
+- 测试 spark2 环境是否可以正常跳过
 
 - 测试PR测试是否有足够资源
 
-- 测试主链路，hadoop3和byzer-lang容器是否正常启动，是否可以正常接收http请求
+- 测试主链路，hadoop3 和 byzer-lang 容器是否正常启动，是否可以正常接收 http 请求
 
-- 测试结果后是否在target中可以找到启动日志
+- 测试结果后是否在 target 中可以找到启动日志
 
-- byzer的tar包不存在时，是否会提示用户先打包在测试
+- byzer的tar包不存在时，是否会提示用户先打包再测试
