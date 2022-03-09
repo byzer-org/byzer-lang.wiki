@@ -60,7 +60,9 @@ ACCEPTED：该提案已被 Byzer 项目接受。
 
 REJECTED：该提案未被 Byzer 项目接受。
 
-IMPLEMENTED：提议的更改的实施已经完成，所有内容都已合并。
+IMPLEMENTED：提议的更改的实施已经完成。
+
+MERGED: 所有内容都已合并。
 
 该过程按以下方式工作：
 
