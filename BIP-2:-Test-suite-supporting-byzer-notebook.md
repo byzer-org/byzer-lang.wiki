@@ -39,11 +39,17 @@ Byzer-notebook 没有质量检查工具和代码覆盖率工具，存在诸多�
 
 **前提条件**：
 
-1）安装 Docker Desktop：从 [Docker 官网](https://www.docker.com/products/docker-desktop) 下载适配您操作系统的安装包，安装并使用。
 
-2）安装JDK8和JDK11环境。
 
-3）测试
+1. 安装 Docker Desktop：从 [Docker 官网](https://www.docker.com/products/docker-desktop) 下载适配您操作系统的安装包，安装并使用。
+
+   
+
+2. 安装JDK8和JDK11环境。
+
+   
+
+3. 测试
 
 - IDE 中启动测试类 streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite
 
@@ -66,7 +72,7 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 
 
-3) 效果演示
+4. 效果演示
 
 通过mvn命令执行install和测试，您将看到我们默认启动了一个mockserver容器：
 ![image-20220308170257865](https://user-images.githubusercontent.com/20615623/157388792-379eaed8-7b95-4142-9c8f-30bc27ed131b.png)
