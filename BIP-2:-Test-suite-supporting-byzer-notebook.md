@@ -204,11 +204,17 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 6. 测试套件
 
-   测试套件集成了mockServer和mockServerClient，使用SpringBootTest测试工具，封装为通用的测试套件，包括了如下功能：
+测试套件集成了mockServer和mockServerClient，使用SpringBootTest测试工具，封装为通用的测试套件，包括了如下功能：
 
    - 设置notebook中使用的spring配置类和环境变量
    - 初始化testContainer中的mockServer容器
    - 启动spring容器
    - 执行单元测试
 
-   详情参考：NotebookLauncherTestBase
+使用测试套件，需要继承 `NotebookLauncherTestBase`，基于它创建的容器跑单测。如果对于相同的HTTP mock，需要有不同的response，可以使用mockServer清理mock配置。
+
+```
+client.reset();
+```
+
+> 详情参考：NotebookLauncherTestBase
