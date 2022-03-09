@@ -69,19 +69,19 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 3) 效果演示
 
 通过mvn命令执行install和测试，您将看到我们默认启动了一个mockserver容器：
-![image-20220308170257865](notebook单元测试套件.assets/image-20220308170257865.png)
+![image-20220308170257865](https://user-images.githubusercontent.com/20615623/157388792-379eaed8-7b95-4142-9c8f-30bc27ed131b.png)
 
 测试运行成功，容器会自动销毁。整个流程从启动容器到测试和销毁用时 1-3 分钟。
 
-![image-20220309145145729](notebook单元测试套件.assets/image-20220309145145729.png)
+![image-20220309145145729](https://user-images.githubusercontent.com/20615623/157388848-152f2789-cfda-4e11-8afc-7760ac88953f.png)
 
 
 
 我们可以在target目录看到生成的jacoco测试覆盖率报告：
 
-![image-20220309145232790](notebook单元测试套件.assets/image-20220309145232790.png)
+![image-20220309145232790](https://user-images.githubusercontent.com/20615623/157388871-8541bdbc-9c6b-498f-a508-0f1307e701f4.png)
 
 访问index.html，可以在本地查看覆盖率详情：
 
-![image-20220309145355903](notebook单元测试套件.assets/image-20220309145355903.png)
+![image-20220309145355903](https://user-images.githubusercontent.com/20615623/157388887-985b7368-df5d-438e-a92b-a25b3b4bc547.png)
 
