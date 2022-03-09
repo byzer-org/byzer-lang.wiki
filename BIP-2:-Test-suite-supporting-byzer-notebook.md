@@ -91,3 +91,5 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 ![image-20220309145355903](https://user-images.githubusercontent.com/20615623/157388887-985b7368-df5d-438e-a92b-a25b3b4bc547.png)
 
+访问[sonarcloud](https://sonarcloud.io/project/overview?id=byzer-org_byzer-notebook)，查看代码覆盖率情况。
+
