@@ -79,7 +79,9 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 > JAVA_8_HOME需要替换为您自己的java8路径
 >
-> OUR_SONAR_TOKEN为byzer组织的token，需要有用owner权限才可以提交
+> OUR_SONAR_TOKEN为byzer组织的token，需要有用owner权限才可以提交，否则将得到下面的错误：
+![middle_img_v2_7580ba74-8924-430b-87da-c62a855e3ffg](https://user-images.githubusercontent.com/20615623/157401791-ee725c4f-fc47-4e2e-84bd-0802821c802b.png)
+
 
 
 
