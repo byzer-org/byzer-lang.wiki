@@ -48,7 +48,11 @@ Byzer-notebook 没有质量检查工具和代码覆盖率工具，存在诸多�
 
    
 
-2. 安装JDK8和JDK11环境。
+2. 安装JDK8和JDK11环境。修改默认的notebook配置 `src/test/resource/notebook.properties` ：
+```
+notebook.user.home=<Set  the user home>
+notebook.database.home=<Set  the database home>
+```
 
    
 
