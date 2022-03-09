@@ -188,12 +188,14 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 详情参考 .github/workflows/build.yml
 
 
+5. liquibase + JPA + h2 模拟数据库
+用于覆盖测试的
 
-5. 测试套件
+6. 测试套件
 
    测试套件集成了mockServer和mockServerClient，使用SpringBootTest测试工具，封装为通用的测试套件，包括了如下功能：
 
-   - 设置notebook中使用的spring配置和环境变量
+   - 设置notebook中使用的spring配置类和环境变量
    - 初始化testContainer中的mockServer容器
    - 启动spring容器
    - 执行单元测试
