@@ -93,3 +93,109 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 访问[sonarcloud](https://sonarcloud.io/project/overview?id=byzer-org_byzer-notebook)，查看代码覆盖率情况。
 
+## 技术设计
+
+使用了jacoco生成覆盖率，sonarCloud进行质量检查，mockServer+testcontainers模拟byzer引擎，h2内存数据库模拟mysql。
+
+
+
+1. 设置maven参数：
+
+    ```
+       <properties>
+           <jacoco-maven-plugin.version>0.8.7</jacoco-maven-plugin.version>
+           <scala.binary.version>2.11</scala.binary.version>
+           <scalatest.version>3.0.8</scalatest.version>
+           <sonar.organization>byzer-org</sonar.organization>
+           <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+       </properties>
+    ```
+
+   
+
+2. 引入 maven 依赖如下：
+
+```
+         <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-test</artifactId>
+                <version>${spring-boot.version}</version>
+                <scope>test</scope>
+         </dependency>
+         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+         <dependency>
+            <groupId>org.scalatest</groupId>
+            <artifactId>scalatest_${scala.binary.version}</artifactId>
+            <version>${scalatest.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>mockserver</artifactId>
+            <version>1.16.3</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mock-server</groupId>
+            <artifactId>mockserver-client-java</artifactId>
+            <version>5.5.4</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.1.210</version>
+            <scope>test</scope>
+        </dependency>
+```
+
+
+
+3. 设置plugin
+
+   ```
+                <plugin>
+                   <groupId>org.jacoco</groupId>
+                   <artifactId>jacoco-maven-plugin</artifactId>
+                   <version>${jacoco-maven-plugin.version}</version>
+                   <executions>
+                       <execution>
+                           <id>jacoco-initialize</id>
+                           <goals>
+                               <goal>prepare-agent</goal>
+                           </goals>
+                       </execution>
+                       <execution>
+                           <id>jacoco-report</id>
+                           <phase>test</phase>
+                           <goals>
+                               <goal>report</goal>
+                           </goals>
+                           <configuration>
+                               <outputDirectory>target/site/jacoco</outputDirectory>
+                           </configuration>
+                       </execution>
+                   </executions>
+               </plugin>
+   ```
+
+4. 定义github workflow
+
+详情参考 .github/workflows/build.yml
+
+
+
+5. 测试套件
+
+   测试套件集成了mockServer和mockServerClient，使用SpringBootTest测试工具，封装为通用的测试套件，包括了如下功能：
+
+   - 设置notebook中使用的spring配置和环境变量
+   - 初始化testContainer中的mockServer容器
+   - 启动spring容器
+   - 执行单元测试
+
+   详情参考：NotebookLauncherTestBase
