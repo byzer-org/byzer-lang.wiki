@@ -189,7 +189,11 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 
 5. liquibase + JPA + h2 模拟数据库
-用于覆盖测试的
+
+用于覆盖测试的spring配置位于 `src/test/resource/notebook.properties`，会将默认mysql替换为我们的模拟库h2，liquibase的表结构和表数据位于 `src/test/resource/changelog`中。
+
+> 注意：liquibase生成的表结构和数据dump部分和h2语法不兼容，JPA生成的DAO CURD语句也存在不兼容的情况，测试套件中已经做了完整的适配。h2语法详情参考：https://www.h2database.com/html/commands.html
+
 
 6. 测试套件
 
