@@ -226,7 +226,7 @@ Byzer 缺少一个可以进行集群测试的流程，存在以下的一些问�
 sh -x dev/run-test.sh 3.0
 ```
 
-3) 效果演示
+3)  效果演示
 it模块会依次启动 hadoop3 和 byzer-lang 容器，可以在控制台看到 hadoop 的启动日志：
 
 ![lL9DVnmI1n](https://user-images.githubusercontent.com/20615623/155519666-c61ef5e8-996e-4991-8cc1-cfc97c4f5a54.png)
