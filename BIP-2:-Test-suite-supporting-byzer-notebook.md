@@ -79,7 +79,7 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 
 
-4. 效果演示
+4. 本地效果演示
 
 通过mvn命令执行install和测试，您将看到我们默认启动了一个mockserver容器：
 ![image-20220308170257865](https://user-images.githubusercontent.com/20615623/157388792-379eaed8-7b95-4142-9c8f-30bc27ed131b.png)
@@ -99,6 +99,13 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 ![image-20220309145355903](https://user-images.githubusercontent.com/20615623/157388887-985b7368-df5d-438e-a92b-a25b3b4bc547.png)
 
 访问[sonarcloud](https://sonarcloud.io/project/overview?id=byzer-org_byzer-notebook)，查看代码覆盖率情况。
+
+5. Github效果演示
+
+PR提交后触发覆盖率、sonarCloud、LGTM检查，sonarCloud会作为comment展示结果：
+
+![image](https://user-images.githubusercontent.com/20615623/157396010-07406634-3355-4922-bab6-20c47a1659b7.png)
+
 
 ## 技术设计
 
