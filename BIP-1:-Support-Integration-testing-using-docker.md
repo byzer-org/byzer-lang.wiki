@@ -216,9 +216,9 @@ Byzer 缺少一个可以进行集群测试的流程，存在以下的一些问�
 - 我们的打包脚本仅支持 Python3 环境，如果需要多版本请先安装 conda 并使用
 
 
-1）安装 Docker Desktop：从 [Docker 官网](https://www.docker.com/products/docker-desktop) 下载适配您操作系统的安装包，安装并使用。
+1. 安装 Docker Desktop：从 [Docker 官网](https://www.docker.com/products/docker-desktop) 下载适配您操作系统的安装包，安装并使用。
 
-2）测试
+2. 测试
 - IDE 中启动测试类 streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite
 
 - 或者通过 maven 命令启动
@@ -226,7 +226,7 @@ Byzer 缺少一个可以进行集群测试的流程，存在以下的一些问�
 sh -x dev/run-test.sh 3.0
 ```
 
-3)  效果演示
+3. 效果演示
 it模块会依次启动 hadoop3 和 byzer-lang 容器，可以在控制台看到 hadoop 的启动日志：
 
 ![lL9DVnmI1n](https://user-images.githubusercontent.com/20615623/155519666-c61ef5e8-996e-4991-8cc1-cfc97c4f5a54.png)
