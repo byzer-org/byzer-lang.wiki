@@ -30,7 +30,9 @@ Byzer-notebook 没有质量检查工具和代码覆盖率工具，存在诸多�
 2）变更内容：
 
   - 集成Jacoco
+
   - github workflow 集成 sonarCloud
+
   - 添加易用的测试套件
 
 
@@ -48,6 +50,7 @@ Byzer-notebook 没有质量检查工具和代码覆盖率工具，存在诸多�
 
    
 
+
 2. 安装JDK8和JDK11环境。修改默认的notebook配置 `src/test/resource/notebook.properties` ：
 ```
 notebook.user.home=<Set  the user home>
@@ -55,6 +58,7 @@ notebook.database.home=<Set  the database home>
 ```
 
    
+
 
 3. 测试
 
@@ -79,6 +83,7 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 
 
+
 4. 本地效果演示
 
 通过mvn命令执行install和测试，您将看到我们默认启动了一个mockserver容器：
@@ -100,6 +105,10 @@ mvn -DskipTests verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -D
 
 访问[sonarcloud](https://sonarcloud.io/project/overview?id=byzer-org_byzer-notebook)，查看代码覆盖率情况。
 
+
+
+
+
 5. Github效果演示
 
 PR提交后触发覆盖率、sonarCloud、LGTM检查，sonarCloud会作为comment展示结果：
@@ -110,6 +119,8 @@ PR提交后触发覆盖率、sonarCloud、LGTM检查，sonarCloud会作为commen
 ## 技术设计
 
 使用了jacoco生成覆盖率，sonarCloud进行质量检查，mockServer+testcontainers模拟byzer引擎，h2内存数据库模拟mysql。
+
+
 
 
 
@@ -126,6 +137,8 @@ PR提交后触发覆盖率、sonarCloud、LGTM检查，sonarCloud会作为commen
     ```
 
    
+
+
 
 2. 引入 maven 依赖如下：
 
@@ -169,6 +182,7 @@ PR提交后触发覆盖率、sonarCloud、LGTM检查，sonarCloud会作为commen
 
 
 
+
 3. 设置plugin
 
    ```
@@ -197,9 +211,15 @@ PR提交后触发覆盖率、sonarCloud、LGTM检查，sonarCloud会作为commen
                </plugin>
    ```
 
+
+
+
 4. 定义github workflow
 
 详情参考 .github/workflows/build.yml
+
+
+
 
 
 5. liquibase + JPA + h2 模拟数据库
@@ -207,6 +227,9 @@ PR提交后触发覆盖率、sonarCloud、LGTM检查，sonarCloud会作为commen
 用于覆盖测试的spring配置位于 `src/test/resource/notebook.properties`，会将默认mysql替换为我们的模拟库h2，liquibase的表结构和表数据位于 `src/test/resource/changelog`中。
 
 > 注意：liquibase生成的表结构和数据dump部分和h2语法不兼容，JPA生成的DAO CURD语句也存在不兼容的情况，测试套件中已经做了完整的适配。h2语法详情参考：https://www.h2database.com/html/commands.html
+
+
+
 
 
 6. 测试套件
