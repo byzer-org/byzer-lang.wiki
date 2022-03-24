@@ -42,9 +42,14 @@ Byzer-lang 是一个分布式应用，每个数据分片有独立数据库连接
 对于每个数据分片，`batchSize` 条数据提交一次事务，若有异常，则回滚。为了避免脏数据，`batchSize` 需要大于等于结果集条数。
 
 ### schema 对齐
-byzer-lang 默认结果集字段名称和数据类型与目标表一致，否则更新失败。例如以下语句执行报错，因为 `concat(c2, "upd") ` 没有显式声明字段名。
+Byzer-lang 默认结果集字段名称和数据类型与目标表一致，否则更新失败。例如以下语句执行报错，因为 `concat(c2, "upd") ` 没有显式声明字段名。
 ```sql
 select c1, concat(c2,"upd") as updated;
 
+save append updated as jdbc.`db1.table1`;
+```
+修改为
+```sql
+select c1, concat(c2,"upd") c2 as updated;
 save append updated as jdbc.`db1.table1`;
 ```
