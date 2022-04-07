@@ -249,6 +249,14 @@ byzer-lang 启动日志：
 
 最后，测试运行成功，容器会自动销毁。整个流程从启动容器到测试和销毁用时 8-10 分钟（image 已经安装好的情况）。
 
+新增内容：
+
+支持直接写byzer 代码用于测试byzer on yarn环境，代码位置如下：
+
+![8oRvdpphcd](https://user-images.githubusercontent.com/20615623/162114297-e6c96bbb-501b-4966-a9ed-c3b7b391836d.png)
+
+只需要添加一个脚本，通过byzer的assert命令做结果验证即可，无需添加额外代码。
+
 
 ## 技术设计
 
