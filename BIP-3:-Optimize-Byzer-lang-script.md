@@ -74,11 +74,12 @@ dev
 ├── change-version-to-2.12.sh
 ├── check-1000-java.sh  //new
 ├── check-1100-port.sh  //new
+├── check-env.sh.       //new
 ├── empty.json
 ├── fetchPR.sh
-├── get-properties.sh  //new
-├── header.sh            //new
-├── kill-process-tree.sh        //new
+├── get-properties.sh   //new
+├── header.sh           //new
+├── kill-process-tree.sh //new
 ├── make-distribution.sh
 ├── package.cmd
 ├── package.sh
@@ -89,16 +90,30 @@ dev
 └── switch.sh
 ```
 ## 脚本介绍
-byzer.sh
-byzer.sh 脚本是命令入口，在这里产生 err 和 out 日志。 byzer.sh 调用 bootstrap.sh 实现具体的启动逻辑。 可以如下使用它：
+### byzer.sh
+
+命令入口，在这里产生 err 和 out 日志。 
+byzer.sh 调用 bootstrap.sh 实现具体的启动逻辑。 可以如下使用它：
 - 启动：byzer.sh start
 - 停止：byzer.sh stop
-bootstrap.sh
-bootstrap.sh 实现 stop / start 逻辑
+
+### bootstrap.sh
+
+实现 stop / start 逻辑
 get-properties.sh
 通过 java -cp 获取配置文件中的参数
-header.sh
-包装了通用方法
+
+### header.sh
+
+包装通用方法，设置变量
+
+### check-env.sh
+
+启动前进行环境检查，目前检查
+- jvm 环境
+- 端口占用情况
+环境检查失败将不会启动应用
+
 ### 配置文件介绍
 byzer.properties 
 - 保存打包选项（yarn/local/k8s），get-properties.sh 将根据打包选项选择读取不同配置
