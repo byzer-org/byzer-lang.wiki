@@ -114,7 +114,7 @@ get-properties.sh
 - 端口占用情况
 环境检查失败将不会启动应用
 
-### 配置文件介绍
+## 配置文件介绍
 byzer.properties 
 - 保存打包选项（yarn/local/k8s），get-properties.sh 将根据打包选项选择读取不同配置
 - 保存不建议被更改的配置
