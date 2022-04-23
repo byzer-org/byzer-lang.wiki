@@ -10,6 +10,11 @@ Issue：https://github.com/byzer-org/task-management/issues/16
 
 Pull Requests: N/A
 
+## 好处
+
+提升发版效率
+发现多个 集成 插件 和外部 jar后出现的问题
+
 ## 容器和CLI测试
 [github action](https://github.com/features/actions) 支持Linux、macOS、Windows多平台的托管运行器，且内置docker容器，我们可以利用这一点，新建一个工程，建立多个工作流分别对多个脚本进行自动化测试。测试逻辑可以参考byzer中的streamingpro-it中的分布式环境测试，为实现上述需求，且能够跟集成测试有个清晰的边界，对此工程定义如下：
 
