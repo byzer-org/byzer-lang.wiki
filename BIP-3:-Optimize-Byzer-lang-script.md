@@ -8,7 +8,7 @@
 
 **Issue**: [#1726](https://github.com/byzer-org/byzer-lang/issues/1726)
 
-**Pull Requests**: [#1745](https://github.com/byzer-org/byzer-lang/pull/1745) [#1761](https://github.com/byzer-org/byzer-lang/pull/1761)
+**Pull Requests**: [#1745](https://github.com/byzer-org/byzer-lang/pull/1745) [#1761](https://github.com/byzer-org/byzer-lang/pull/1761) [#1762](https://github.com/byzer-org/byzer-lang/pull/1762)
 
 ## 背景
 
