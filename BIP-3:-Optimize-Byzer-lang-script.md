@@ -72,8 +72,9 @@ dev
 ├── change-scala-version.sh
 ├── change-version-to-2.11.sh
 ├── change-version-to-2.12.sh
-├── check-1000-java.sh  //new
-├── check-1100-port.sh  //new
+├── check-1000-os.sh  //new
+├── check-1100-java.sh  //new
+├── check-1200-port.sh  //new
 ├── check-env.sh.       //new
 ├── empty.json
 ├── fetchPR.sh
@@ -118,6 +119,7 @@ get-properties.sh
 byzer.properties 
 - 保存打包选项（yarn/local/k8s），get-properties.sh 将根据打包选项选择读取不同配置
 - 保存不建议被更改的配置
+
 下面是一个例子：
 ```
 streaming.rest=true
@@ -126,14 +128,15 @@ streaming.spark.service=true
 ...
 ```
 
-byzer-yarn.properties 
-- 保存 yarn 运行环境下的 example config
+新增配置 `byzer.server.mode=all-in-one | server`, 由于 Byzer 引擎的包的产出会分两个版本，all in one 以及 二进制的 server 版本，其中 all-in-one 的启动是通过 `java -cp` 的命令进行启动的，server 版本则是通过spark submit 命令来启动的，二者的启动方式都有些差别，以及一些依赖也会有区别，主要是 `java` 以及 spark 的依赖，所以通过该配置项进行分支控制。
+
+
+
+
+byzer.properties.all-in-one.example
+- 默认 all-in-one 产品包的 example config，打包时将其覆盖为 `byzer.properties.override`
 byzer-local.properties
-- 保存 local 运行环境下的 example config
-byzer-k8s.properties
-- 保存 k8s 运行环境下的 example config
-byzer-spark.properties
-- 保存 spark 的配置
+- 默认 server 产品包的 example config，打包时将其覆盖为 `byzer.properties.override`
 ```
 spark.sql.hive.thriftServer.singleSession=true
 spark.kryoserializer.buffer=256k
