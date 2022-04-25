@@ -116,7 +116,7 @@ get-properties.sh
 环境检查失败将不会启动应用
 
 ## 配置文件介绍
-**byzer.properties **
+**byzer.properties**
 - 保存打包选项（yarn/local/k8s），get-properties.sh 将根据打包选项选择读取不同配置
 - 保存不建议被更改的配置
 
@@ -148,7 +148,7 @@ spark.scheduler.mode=FAIR
 ...
 ```
 
-log4j.properties
+**log4j.properties**
 - log4j 配置
 ### 配置获取方式
 Shell 脚本调用 Java 工具类读取配置，并返回拼接好的启动参数。
