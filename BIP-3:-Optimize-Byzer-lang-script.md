@@ -2,13 +2,13 @@
 
 **Author**: __@AdmondGuo__
 
-**Contributor**: __@AdmondGuo__
+**Contributor**: __@AdmondGuo__ __@ZhengshuaiPENG__ 
 
 **Date**: 2022.04.13
 
 **Issue**: [#1726](https://github.com/byzer-org/byzer-lang/issues/1726)
 
-**Pull Requests**: [#1745](https://github.com/byzer-org/byzer-lang/pull/1745)
+**Pull Requests**: [#1745](https://github.com/byzer-org/byzer-lang/pull/1745) [#1761](https://github.com/byzer-org/byzer-lang/pull/1761)
 
 ## 背景
 
