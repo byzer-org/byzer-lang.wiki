@@ -1,3 +1,17 @@
+Status: MERGED
+
+Author: @chncaesar
+
+Contributor: @AdmondGuo
+
+Date: 2022.03.23
+
+Issue: #1772
+
+Pull Requests: #1722
+
+------------
+
 ## 背景
 数据处理时，更新(upsert) RDBMS 表是比较普遍的场景。目前，Byzer-lang 能够更新 MySQL 表。代码`save append result_set as jdbc.`db.table_1` where idCol="c1"`。
 `result_set` 有如下数据
