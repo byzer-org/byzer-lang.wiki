@@ -41,3 +41,11 @@ vscode需要人为参与安装和启动byzer engine，暂时不需要自动化�
 
 ## k8s镜像测试
 暂不支持
+
+## 设计
+
+创建 byzer-test 项目，在 Action 里创建7个workflow，发版测试手动触发。
+
+- 镜像走 API 接口测试，2套容器个workflow，发送脚本校对响应结果，镜像容器的管理可以使用 `testcontainer`。这里的整合了 notebook 可以调用notebook的接口发送脚本测试
+- 二进制包的测试，根据 hadoop 版本分2个workflow，byzer-lang 服务启动之后，走 API 接口测试
+- Cli 测试，根据OS版本，分三个workflow，java 进程调用系统命令执行测试脚本
