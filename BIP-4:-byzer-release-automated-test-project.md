@@ -2,13 +2,13 @@ Status: DISCUSSION
 
 Author: @hellozepp
 
-Contributor: @hellozepp
+Contributor: @MichelZhan
 
 Date: 2022.04.24
 
 Issue：https://github.com/byzer-org/task-management/issues/16
 
-Pull Requests: N/A
+Pull Requests: https://github.com/byzer-org/byzer-test/pull/1
 
 ## 好处
 
@@ -21,7 +21,7 @@ Pull Requests: N/A
 
 - 仅用于发版测试，需要有多平台的自动化测试并行工作流
 
-- 支持容器（sandbox、muti-image）自动化测试，docker是跨平台的，我们只需要测试linux环境的容器即可
+- 支持容器（sandbox、multi-image）自动化测试，docker是跨平台的，我们只需要测试linux环境的容器即可
 
 - 支持 all-in-one tar包在Linux、macOS、Windows多个托管环境的CLI自动化测试，注意CLI依赖jdk环境，可以在初始化github工作流时设置，版本为jdk8
 
@@ -44,8 +44,16 @@ vscode需要人为参与安装和启动byzer engine，暂时不需要自动化�
 
 ## 设计
 
-创建 byzer-test 项目，在 Action 里创建7个workflow，发版测试手动触发。
+在 byzer-test 项目中创建 `release-test` 包，并在 Action 里创建 `Release Test` Workflow，更新 `VERSION` 文件自动触发或者手动触发。Workflow 会用发版的成品启动对应的服务，用 `release-test` 包的 UT 覆盖 API 接口/ CLI 命令行等测试场景。
 
-- 镜像走 API 接口测试，2套容器个workflow，发送脚本校对响应结果，镜像容器的管理可以使用 `testcontainer`。这里的整合了 notebook 可以调用notebook的接口发送脚本测试
-- 二进制包的测试，根据 hadoop 版本分2个workflow，byzer-lang 服务启动之后，走 API 接口测试
-- Cli 测试，根据OS版本，分三个workflow，java 进程调用系统命令执行测试脚本
+### 镜像测试
+
+1 个 Job，使用 `testcontainer` 先后启动 `sandbox` 和 `multi-image` docker compose，这里的容器整合了 notebook 服务，所有可以调用 notebook 的接口发送测试脚本做接口测试。
+
+### 二进制包测试
+
+根据 Spark 版本分 2 个 Job，根据 `version` 和 `spark_version` 从 Download 站点下载对应版本的 tar 包，解压后启动 byzer-lang 服务。同样的，也走 API 接口发送脚本测试。
+
+### CLI 测试
+
+根据 OS 版本，分 3 个 Job，根据 `version` 和 `spark_version` 从 Download 站点下载对应版本的 all-in-one 包，java 进程调用系统命令执行测试脚本。
