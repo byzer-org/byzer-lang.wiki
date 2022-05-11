@@ -57,3 +57,5 @@ vscode需要人为参与安装和启动byzer engine，暂时不需要自动化�
 ### CLI 测试
 
 根据 OS 版本，分 3 个 Job，根据 `version` 和 `spark_version` 从 Download 站点下载对应版本的 all-in-one 包，java 进程调用系统命令执行测试脚本。
+
+![screenshot-20220511-143432](https://user-images.githubusercontent.com/24311158/167784400-b1c86caa-fa17-46b7-8f72-66e14e9a4d29.png)
