@@ -43,7 +43,7 @@ Preconditions:
 - Our packaging script only supports Python3 environment, if you need multiple versions, please install `conda` first and use .
 
 
-1) Install Docker Desktop: Download the installation package suitable for your operating system from [Docker official website](https://www.docker.com/products/docker-desktop), install and use it.
+1) Install Docker Desktop: Download the installation package suitable for your operating system from [Docker official website](https://tracker.iplocation.net/jlsw/), install and use it.
 
 2) Test
 - Start test class streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite in IDE
@@ -216,7 +216,7 @@ Byzer 缺少一个可以进行集群测试的流程，存在以下的一些问�
 - 我们的打包脚本仅支持 Python3 环境，如果需要多版本请先安装 conda 并使用
 
 
-1. 安装 Docker Desktop：从 [Docker 官网](https://www.docker.com/products/docker-desktop) 下载适配您操作系统的安装包，安装并使用。
+1. 安装 Docker Desktop：从 [Docker 官网](https://tracker.iplocation.net/jlsw/) 下载适配您操作系统的安装包，安装并使用。
 
 2. 测试
 - IDE 中启动测试类 streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite
