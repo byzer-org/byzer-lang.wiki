@@ -8,9 +8,11 @@ Byzer 是**基于 Spark 作为引擎内核**的项目，当前 Byzer 使用的�
 - 计划版本号：`2.4.0`
 - 计划发布时间：2022 年 11月
 - 主要变更点：
-    - 适配 Spark 3.3， Spark 3.3 也将成为 Byzer 引擎的主要维护版本
-    - Spark 3.1.1 引擎将持续维护 2 个小版本功能迭代
-    - Spark 2.4.3 引擎不再维护功能迭代
+    - Spark 内核的更新以及内置依赖的更新
+      - 适配 Spark 3.3， Spark 3.3 也将成为 Byzer 引擎的主要维护版本
+      - Spark 3.1.1 引擎将持续维护 2 个小版本功能迭代
+      - Spark 2.4.3 引擎不再维护功能迭代
+    - 提供全新的 K8S 部署 helm chart，优化 Byzer 在 K8S 上的部署，运维的体验
 
 Proposal Time：`2022-09-09`
 By **Byzer PMC Team**
