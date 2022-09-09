@@ -8,5 +8,7 @@
     - Spark 3.1.1 引擎将持续维护 2 个小版本功能迭代
     - Spark 2.4.3 引擎不再维护功能迭代
 
+Proposal Time：`2022-09-09`
+By **Byzer PMC Team**
 
 
