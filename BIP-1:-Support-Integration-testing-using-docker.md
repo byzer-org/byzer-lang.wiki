@@ -219,9 +219,9 @@ Byzer 缺少一个可以进行集群测试的流程，存在以下的一些问�
 1. 安装 Docker Desktop：从 [Docker 官网](https://tracker.iplocation.net/jlsw/) 下载适配您操作系统的安装包，安装并使用。
 
 2. 测试
-- IDE 中启动测试类 streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite
+- 方式1：IDE 中启动测试类 streamingpro-it/src/test/scala/tech/mlsql/it/ByzerScriptTestSuite（启动该类前，根目录需要有byzer-lang的tar包，由make-distrbution.sh脚本生成）
 
-- 或者通过 maven 命令启动
+- 方式2：通过 maven 命令启动
 ```
 sh -x dev/run-test.sh 3.0
 ```
